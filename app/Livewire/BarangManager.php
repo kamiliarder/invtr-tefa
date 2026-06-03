@@ -13,6 +13,7 @@ class BarangManager extends Component
     use WithPagination;
     use WithFileUploads;
 
+    public string $search = '';
     public ?int $barangId = null;
     public string $nama_barang = '';
     public string $kategori_barang = '';
@@ -21,6 +22,12 @@ class BarangManager extends Component
     public ?string $image_path = null;
     public $image;
     public bool $isEditing = false;
+
+    public function updatingSearch() : void
+    {
+        $this->resetPage();
+
+    }
 
     protected function rules(): array
     {
@@ -117,14 +124,23 @@ class BarangManager extends Component
 
     private function resetForm(): void
     {
-        $this->reset(['barangId', 'nama_barang', 'kategori_barang', 'stok', 'kondisi_barang', 'image', 'image_path', 'isEditing']);
+        $this->reset(['barangId', 'nama_barang', 'kategori_barang', 'stok', 'kondisi_barang', 'image', 'image_path', 'isEditing', 'search']);
         $this->resetValidation();
     }
 
     public function render()
     {
+        $query = Barang::query();
+
+        if (!empty($this->search)) {
+            $query->where(function ($q) {
+                $q->where('nama_barang', 'like', '%' . $this->search . '%')
+                  ->orWhere('kategori_barang', 'like', '%' . $this->search . '%');
+            });
+        }
+
         return view('livewire.barang-manager', [
-            'items' => Barang::query()->orderBy('nama_barang')->paginate(10),
+            'items' => $query->orderBy('nama_barang')->paginate(10),
         ]);
     }
 }

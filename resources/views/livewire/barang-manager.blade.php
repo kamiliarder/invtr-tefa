@@ -69,6 +69,9 @@
                 </div>
             </div>
             <div class="overflow-x-auto">
+                <div class="mb-4">
+                    <input type="text" wire:model.live="search" placeholder="Cari nama atau kategori barang" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900" />
+                </div>
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                     <thead>
                         <tr class="text-left text-sm font-medium">

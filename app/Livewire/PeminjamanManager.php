@@ -24,7 +24,7 @@ class PeminjamanManager extends Component
     public string $status_peminjaman = 'Dipinjam';
     public bool $isEditing = false;
 
-    #[Url]
+
     public string $search = '';
 
     public function mount(): void
